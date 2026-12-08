@@ -1,0 +1,1643 @@
+/* ==========================================================================
+   SISTEM WARNET — ANTIALGORITHM: INFLATABLE VINYL CLASH + DIAGONAL + CUT-OUT
+   Seed: inflatable plastic · two colors that clash · strong diagonal ·
+         cut out letters · sort · single room · internet cafe · Java ·
+         no single object, only type
+   ========================================================================== */
+
+:root {
+  /* Two clashing vinyl plastic colors + deep indigo-black ink */
+  --pvc-violet: #3116ce;         /* Electric ultramarine-violet (AAA with white: 8.6:1) */
+  --pvc-violet-dark: #220d99;
+  --pvc-violet-deep: #130838;    /* Deep indigo-black ink (AAA on chartreuse & white: 14:1+) */
+
+  --pvc-lime: #c9f723;           /* Acid chartreuse-lime vinyl (AAA with deep ink: 14.2:1) */
+  --pvc-lime-soft: #e6ff82;
+  --pvc-lime-muted: #b2df14;
+
+  /* Translucent vinyl backing & working pockets */
+  --pvc-sheet: #e6e2fa;          /* Pale translucent lilac vinyl sheet */
+  --pvc-pocket: #f8f7fe;         /* Crisp white-vinyl data pocket */
+  --pvc-pocket-alt: #efecfc;
+  --pvc-ink: #130838;
+  --pvc-muted: #463a75;          /* Muted indigo-slate (AA+ on pocket & sheet: 7.4:1) */
+  --pvc-seam: #130838;
+  --pvc-seam-soft: #b8afe3;
+
+  /* Typography: sculptural cut-out display + clean UI + tabular mono */
+  --font-cut: 'Syne', system-ui, sans-serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* Inflatable vinyl material highlights (inner specular crest + lower air-volume shade) */
+  --puff-lime:
+    inset 0 6px 10px rgba(255, 255, 255, 0.72),
+    inset 0 -8px 14px rgba(19, 8, 56, 0.16),
+    0 5px 0 var(--pvc-seam);
+  --puff-violet:
+    inset 0 6px 10px rgba(255, 255, 255, 0.34),
+    inset 0 -8px 14px rgba(10, 3, 38, 0.45),
+    0 5px 0 var(--pvc-seam);
+  --puff-white:
+    inset 0 5px 8px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 10px rgba(49, 22, 206, 0.08),
+    0 4px 0 var(--pvc-seam);
+  --puff-btn:
+    inset 0 3px 4px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 5px rgba(19, 8, 56, 0.22),
+    0 3px 0 var(--pvc-seam);
+
+  --radius-pouch: 22px;
+  --radius-pill: 999px;
+  --radius-ctl: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--pvc-sheet);
+  /* Subtle strong-diagonal PVC backdrop sheen behind the entire workspace */
+  background-image: linear-gradient(
+    -18deg,
+    rgba(201, 247, 35, 0.26) 0%,
+    rgba(201, 247, 35, 0.26) 36%,
+    rgba(49, 22, 206, 0.08) 36.15%,
+    rgba(49, 22, 206, 0.08) 100%
+  );
+  background-attachment: fixed;
+  color: var(--pvc-ink);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.48;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pvc-violet);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--pvc-violet);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  border-radius: var(--radius-ctl);
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   CUT-OUT VINYL LETTER TILES (TYPE: CUT OUT LETTERS)
+   ========================================================================== */
+.cutout-word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem;
+  line-height: 1;
+}
+
+.cut-ch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-cut);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.14em 0.28em;
+  border: 2px solid var(--pvc-seam);
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.65), 2px 2px 0 var(--pvc-seam);
+  transform: rotate(-2.4deg);
+}
+
+.cut-ch:nth-child(even) {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.3), 2px 2px 0 var(--pvc-seam);
+  transform: rotate(2.1deg);
+}
+
+.cut-ch:nth-child(3n) {
+  transform: rotate(-1.2deg) translateY(-1px);
+}
+
+.cut-ch--sm {
+  font-size: 0.85rem;
+  padding: 0.16rem 0.34rem;
+}
+
+.cut-ch--lg {
+  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+  padding: 0.16em 0.28em;
+}
+
+.cut-ch--xl {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  padding: 0.12em 0.24em;
+}
+
+/* Cut-out giant booth number badge */
+.cut-num {
+  display: inline-flex;
+  gap: 0.18rem;
+  align-items: center;
+}
+
+.cut-num span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  line-height: 1;
+  width: 1.28em;
+  height: 1.24em;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 9px;
+  box-shadow: inset 0 4px 5px rgba(255, 255, 255, 0.55), 2px 3px 0 var(--pvc-seam);
+}
+
+.cut-num span:first-child {
+  background: var(--pvc-violet);
+  color: #fff;
+  transform: rotate(-3deg);
+}
+
+.cut-num span:last-child {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  transform: rotate(2.6deg);
+}
+
+.cut-num--broken span:first-child {
+  background: var(--pvc-ink);
+  color: var(--pvc-lime);
+}
+.cut-num--broken span:last-child {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+}
+
+/* ==========================================================================
+   TOP FLOATING INFLATABLE VINYL NAV BAR
+   ========================================================================== */
+.pvc-wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(0.8rem, 2.2vw, 1.75rem);
+}
+
+.pvc-nav-shell {
+  padding-top: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.pvc-nav {
+  background: var(--pvc-pocket);
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--puff-white);
+  padding: 0.42rem 0.65rem 0.42rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pvc-nav__left,
+.pvc-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.pvc-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pvc-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pvc-muted);
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.pvc-link:hover {
+  background: var(--pvc-pocket-alt);
+  border-color: var(--pvc-seam);
+  color: var(--pvc-ink);
+}
+
+.pvc-link.is-active {
+  background: var(--pvc-violet);
+  color: #fff;
+  border-color: var(--pvc-seam);
+  box-shadow: var(--puff-btn);
+}
+
+.pvc-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pvc-seam);
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.pvc-main {
+  flex: 1;
+  padding: 1.15rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.pvc-foot {
+  border-top: 2px solid var(--pvc-seam);
+  background: var(--pvc-pocket);
+  padding: 0.7rem clamp(0.8rem, 2.2vw, 1.75rem);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--pvc-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   FLASH NOTICES
+   ========================================================================== */
+.pvc-notice {
+  padding: 0.72rem 1rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 16px;
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  box-shadow: var(--puff-lime);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.pvc-notice--err {
+  background: var(--pvc-violet-deep);
+  color: var(--pvc-lime);
+  box-shadow: var(--puff-violet);
+}
+
+.pvc-notice__close {
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   STRONG DIAGONAL STAGE BANNER (CLASHING VIOLET × CHARTREUSE VINYL)
+   ========================================================================== */
+.diag-stage {
+  position: relative;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pouch);
+  overflow: hidden;
+  /* Hard diagonal cut between electric violet and acid chartreuse */
+  background: linear-gradient(
+    -14deg,
+    var(--pvc-lime) 0%,
+    var(--pvc-lime) 43%,
+    var(--pvc-seam) 43%,
+    var(--pvc-seam) 43.35%,
+    var(--pvc-violet) 43.35%,
+    var(--pvc-violet) 100%
+  );
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.32),
+    inset 0 -10px 16px rgba(19, 8, 56, 0.22),
+    0 6px 0 var(--pvc-seam);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.diag-stage--flip {
+  background: linear-gradient(
+    14deg,
+    var(--pvc-violet) 0%,
+    var(--pvc-violet) 46%,
+    var(--pvc-seam) 46%,
+    var(--pvc-seam) 46.35%,
+    var(--pvc-lime) 46.35%,
+    var(--pvc-lime) 100%
+  );
+}
+
+.diag-stage__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.diag-stage__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.cushion-stat {
+  flex: 1 1 140px;
+  background: var(--pvc-pocket);
+  color: var(--pvc-ink);
+  border: 2px solid var(--pvc-seam);
+  border-radius: 16px;
+  padding: 0.65rem 0.9rem;
+  box-shadow: var(--puff-white);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.cushion-stat--lime {
+  background: var(--pvc-lime);
+  box-shadow: var(--puff-lime);
+}
+
+.cushion-stat--violet {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: var(--puff-violet);
+}
+
+.cushion-stat--dark {
+  background: var(--pvc-violet-deep);
+  color: var(--pvc-lime);
+  box-shadow: var(--puff-violet);
+}
+
+.cushion-stat__lbl {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.cushion-stat__val {
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.cushion-stat__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   SORT BAR (VERB: SORT — INTERACTIVE REAL-TIME BOOTH SORTER)
+   ========================================================================== */
+.sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--pvc-pocket);
+  border: 2px solid var(--pvc-seam);
+  border-radius: 16px;
+  box-shadow: var(--puff-white);
+}
+
+.sort-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.sort-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pvc-muted);
+  margin-right: 0.25rem;
+}
+
+.sort-pill {
+  min-height: 34px;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pvc-seam);
+  background: var(--pvc-pocket-alt);
+  color: var(--pvc-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sort-pill:hover {
+  background: var(--pvc-lime-soft);
+}
+
+.sort-pill.is-active {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: var(--puff-btn);
+}
+
+/* ==========================================================================
+   5 INFLATABLE VINYL BOOTH POUCHES (INFLATED = ACTIVE, FLAT = IDLE, PATCHED = BROKEN)
+   ========================================================================== */
+.pouch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.95rem;
+  align-items: stretch;
+}
+
+.booth-pouch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pouch);
+  padding: 0.95rem;
+  gap: 0.8rem;
+  min-width: 0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* DEFLATED / IDLE: flat un-inflated matte vinyl pouch */
+.booth-pouch--idle {
+  background: var(--pvc-pocket);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* INFLATED / ACTIVE: taut glossy acid-chartreuse air cushion */
+.booth-pouch--inflated {
+  background: var(--pvc-lime);
+  border-style: solid;
+  box-shadow: var(--puff-lime);
+  transform: translateY(-4px);
+}
+
+/* PUNCTURED / BROKEN: dark patched vinyl with chartreuse warning seam */
+.booth-pouch--broken {
+  background:
+    repeating-linear-gradient(
+      -28deg,
+      rgba(201, 247, 35, 0.14),
+      rgba(201, 247, 35, 0.14) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    var(--pvc-violet-deep);
+  color: #fff;
+  border-style: solid;
+  box-shadow: 0 3px 0 var(--pvc-seam);
+}
+
+/* MEMBER SELECTED BOOTH */
+.booth-pouch.is-selected {
+  background: var(--pvc-violet);
+  color: #fff;
+  border-style: solid;
+  box-shadow: var(--puff-violet);
+  transform: translateY(-4px);
+}
+
+.booth-pouch.is-selected .pouch-meta,
+.booth-pouch.is-selected .pouch-clock--idle {
+  color: var(--pvc-lime);
+}
+
+.pouch-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.zone-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pvc-seam);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.zone-pill--vip {
+  background: var(--pvc-violet);
+  color: #fff;
+}
+
+.zone-pill--reg {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+}
+
+.pouch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.pouch-clock {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--pvc-violet-deep);
+  letter-spacing: -0.02em;
+}
+
+.pouch-clock--idle {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--pvc-muted);
+}
+
+.pouch-clock--broken {
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--pvc-lime);
+  letter-spacing: 0.04em;
+}
+
+/* Air-pressure chamber tube inside inflated active booths */
+.air-tube {
+  height: 16px;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pill);
+  background: var(--pvc-pocket);
+  padding: 2px;
+  overflow: hidden;
+}
+
+.air-tube__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--pvc-violet);
+  box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.45);
+  transition: width 350ms ease;
+}
+
+.pouch-player {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.pouch-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--pvc-muted);
+  line-height: 1.45;
+}
+
+.booth-pouch--inflated .pouch-meta {
+  color: var(--pvc-violet-deep);
+}
+
+.booth-pouch--broken .pouch-meta {
+  color: #d6cffc;
+}
+
+.pouch-booking-tag {
+  padding: 0.28rem 0.55rem;
+  border-radius: 10px;
+  border: 2px solid var(--pvc-seam);
+  background: var(--pvc-violet);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   WELDED WHITE-VINYL DATA POUCHES, TABLES & FORMS
+   ========================================================================== */
+.pvc-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pvc-pouch {
+  background: var(--pvc-pocket);
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pouch);
+  box-shadow: var(--puff-white);
+  overflow: hidden;
+}
+
+.pvc-pouch__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.78rem 1.05rem;
+  border-bottom: 2px solid var(--pvc-seam);
+  background: var(--pvc-pocket-alt);
+}
+
+.pvc-pouch__head--violet {
+  background: var(--pvc-violet);
+  color: #fff;
+}
+
+.pvc-pouch__head--lime {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+}
+
+.pvc-pouch__head h2,
+.pvc-pouch__head h3 {
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pvc-pouch__pad {
+  padding: 1rem 1.1rem;
+}
+
+.pvc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pvc-seam);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pvc-badge--lime { background: var(--pvc-lime); color: var(--pvc-ink); }
+.pvc-badge--violet { background: var(--pvc-violet); color: #fff; }
+.pvc-badge--dark { background: var(--pvc-violet-deep); color: var(--pvc-lime); }
+.pvc-badge--white { background: var(--pvc-pocket); color: var(--pvc-ink); }
+
+/* Clean straight tables inside pouches */
+.pvc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pvc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.pvc-table thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pvc-muted);
+  background: var(--pvc-pocket-alt);
+  padding: 0.58rem 0.8rem;
+  border-bottom: 2px solid var(--pvc-seam);
+  white-space: nowrap;
+}
+
+.pvc-table tbody td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--pvc-seam-soft);
+  vertical-align: middle;
+}
+
+.pvc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pvc-table tbody tr:hover {
+  background: rgba(201, 247, 35, 0.18);
+}
+
+.pvc-table thead th.num,
+.pvc-table tbody td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pvc-empty {
+  padding: 1.15rem 0.9rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--pvc-muted);
+}
+
+/* ==========================================================================
+   PLAIN, PRESSABLE FORM CONTROLS & VINYL BUTTONS
+   ========================================================================== */
+.field {
+  margin-bottom: 0.85rem;
+}
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pvc-muted);
+  margin-bottom: 0.3rem;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-ctl);
+  background: #fff;
+  color: var(--pvc-ink);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: var(--pvc-violet);
+  box-shadow: 0 0 0 3px rgba(201, 247, 35, 0.75);
+}
+
+.field__control[readonly] {
+  background: var(--pvc-pocket-alt);
+  color: var(--pvc-muted);
+}
+
+.field__control--sm {
+  min-height: 35px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.row-dt {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.75fr);
+  gap: 0.75rem;
+}
+
+.choice-pouch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.choice-pouch__item {
+  position: relative;
+}
+
+.choice-pouch__item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-pouch__item label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pill);
+  background: var(--pvc-pocket-alt);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.choice-pouch__item input:checked + label {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: var(--puff-btn);
+}
+
+.choice-pouch__item input:focus-visible + label {
+  outline: 3px solid var(--pvc-lime);
+  outline-offset: 2px;
+}
+
+/* Vinyl buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pill);
+  background: var(--pvc-pocket);
+  color: var(--pvc-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--puff-btn);
+  transition: transform 100ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn--violet {
+  background: var(--pvc-violet);
+  color: #fff;
+}
+.btn--violet:hover:not(:disabled) {
+  background: var(--pvc-violet-dark);
+  color: #fff;
+}
+
+.btn--lime {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+}
+.btn--lime:hover:not(:disabled) {
+  background: var(--pvc-lime-soft);
+  color: var(--pvc-ink);
+}
+
+.btn--dark {
+  background: var(--pvc-violet-deep);
+  color: var(--pvc-lime);
+}
+.btn--dark:hover:not(:disabled) {
+  background: var(--pvc-violet);
+  color: #fff;
+}
+
+.btn--sm {
+  min-height: 34px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.7rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Inflated Receipt Chamber */
+.pvc-total {
+  margin: 0.95rem 0;
+  padding: 0.9rem 1.05rem;
+  background: var(--pvc-violet-deep);
+  color: #fff;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 16px;
+  box-shadow: var(--puff-violet);
+  font-family: var(--font-mono);
+}
+
+.pvc-total__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: #cfc7fa;
+  padding-bottom: 0.35rem;
+}
+
+.pvc-total__row strong {
+  color: #fff;
+}
+
+.pvc-total__final {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  margin-top: 0.35rem;
+  padding-top: 0.55rem;
+}
+
+.pvc-total__fig {
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--pvc-lime);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   LAPORAN: INFLATED 2-CHAMBER COMPOSITION BAR
+   ========================================================================== */
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 155px;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.pvc-mix-tube {
+  display: flex;
+  height: 34px;
+  border: 2px solid var(--pvc-seam);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--pvc-pocket-alt);
+  box-shadow: var(--puff-white);
+}
+
+.pvc-mix-seg--billing {
+  background: var(--pvc-violet);
+  box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.32);
+  height: 100%;
+}
+
+.pvc-mix-seg--food {
+  background: var(--pvc-lime);
+  box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.65);
+  border-left: 2px solid var(--pvc-seam);
+  height: 100%;
+}
+
+/* ==========================================================================
+   LOGIN: FULL-BLEED STRONG DIAGONAL VIOLET × CHARTREUSE STAGE
+   ========================================================================== */
+.login-diag {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  background: linear-gradient(
+    -20deg,
+    var(--pvc-lime) 0%,
+    var(--pvc-lime) 48%,
+    var(--pvc-seam) 48%,
+    var(--pvc-seam) 48.35%,
+    var(--pvc-violet) 48.35%,
+    var(--pvc-violet) 100%
+  );
+}
+
+.login-diag__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 430px);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.login-cutout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+
+.login-tariffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.tariff-pillow {
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 16px;
+  background: var(--pvc-pocket);
+  color: var(--pvc-ink);
+  box-shadow: var(--puff-white);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.tariff-pillow--lime {
+  background: var(--pvc-lime);
+  box-shadow: var(--puff-lime);
+}
+
+.tariff-pillow--dark {
+  background: var(--pvc-violet-deep);
+  color: var(--pvc-lime);
+  box-shadow: var(--puff-violet);
+}
+
+.demo-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.demo-pill {
+  padding: 0.48rem 0.4rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 12px;
+  background: var(--pvc-pocket-alt);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  min-height: 48px;
+}
+
+.demo-pill:hover {
+  background: var(--pvc-lime);
+}
+
+/* ==========================================================================
+   KANTIN SERVING COUNTER & 1-TAP CASHIER POS
+   ========================================================================== */
+.serve-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.serve-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.serve-ticket {
+  border: 2px solid var(--pvc-seam);
+  border-radius: 18px;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.serve-ticket--prep {
+  background: var(--pvc-lime);
+  color: var(--pvc-ink);
+  box-shadow: var(--puff-lime);
+}
+
+.serve-ticket--deliver {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: var(--puff-violet);
+}
+
+.serve-ticket__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.serve-ticket__dest {
+  font-family: var(--font-cut);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.serve-ticket__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.86;
+  margin-top: 0.2rem;
+}
+
+.serve-ticket__items {
+  list-style: none;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 12px;
+  background: var(--pvc-pocket);
+  color: var(--pvc-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  font-size: 0.88rem;
+}
+
+.serve-ticket__item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.serve-ticket__qty {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--pvc-violet);
+  margin-right: 0.35rem;
+}
+
+.serve-ticket__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.serve-ticket__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* 1-Tap POS Booth Selector */
+.pos-pc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.pos-pc-btn {
+  padding: 0.48rem 0.55rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 12px;
+  background: var(--pvc-pocket-alt);
+  color: var(--pvc-ink);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-height: 52px;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.pos-pc-btn:hover {
+  background: var(--pvc-lime-soft);
+}
+
+.pos-pc-btn.is-occupied {
+  border-color: var(--pvc-violet);
+}
+
+.pos-pc-btn.is-selected {
+  background: var(--pvc-violet);
+  color: #fff;
+  box-shadow: var(--puff-btn);
+}
+
+.pos-pc-btn.is-selected .pos-pc-btn__sub {
+  color: var(--pvc-lime);
+}
+
+.pos-pc-btn__id {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.pos-pc-btn__sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--pvc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 1-Tap POS Menu Pads */
+.pos-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.pos-menu-pad {
+  border: 2px solid var(--pvc-seam);
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.65rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  transition: background-color 120ms ease;
+}
+
+.pos-menu-pad.is-picked {
+  background: var(--pvc-lime);
+  box-shadow: inset 0 4px 6px rgba(255, 255, 255, 0.65);
+}
+
+.pos-menu-pad__name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.pos-menu-pad__price {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--pvc-muted);
+}
+
+.pos-menu-pad.is-picked .pos-menu-pad__price {
+  color: var(--pvc-ink);
+}
+
+.pos-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.pos-step-btn {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 999px;
+  background: var(--pvc-pocket);
+  color: var(--pvc-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pos-step-btn:hover {
+  background: var(--pvc-violet);
+  color: #fff;
+}
+
+.pos-step-input {
+  width: 3.1rem;
+  min-height: 34px;
+  padding: 0.15rem 0.25rem;
+  border: 2px solid var(--pvc-seam);
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.pos-actions-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE 375px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .pouch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pvc-grid-2,
+  .serve-layout,
+  .login-diag__grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .pvc-nav {
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .pvc-nav__left {
+    display: contents;
+  }
+
+  .pvc-nav__brand {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 0.12rem;
+  }
+
+  .cutout-word {
+    gap: 0.14rem;
+  }
+
+  .cut-ch--sm {
+    font-size: 0.66rem;
+    padding: 0.13rem 0.22rem;
+  }
+
+  .cut-ch--lg {
+    font-size: 1.02rem;
+    padding: 0.14em 0.2em;
+  }
+
+  .cut-ch--xl {
+    font-size: 1.55rem;
+    padding: 0.12em 0.2em;
+  }
+
+  .pvc-user-pill {
+    font-size: 0.68rem;
+    padding: 0.24rem 0.48rem;
+  }
+
+  .pvc-nav__right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .pvc-nav__left > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid var(--pvc-seam-soft);
+    padding-top: 0.4rem;
+  }
+
+  .pvc-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.2rem;
+  }
+
+  .pvc-link {
+    padding: 0.34rem 0.52rem;
+    font-size: 0.7rem;
+  }
+
+  .pvc-clock-hide {
+    display: none;
+  }
+
+  .pouch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booth-pouch--inflated,
+  .booth-pouch.is-selected {
+    transform: none;
+  }
+
+  .row-2,
+  .row-dt,
+  .filter-row,
+  .pos-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-pc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diag-stage {
+    padding: 1rem;
+  }
+
+  /* Responsive stacked tables on 375px */
+  .pvc-table thead {
+    display: none;
+  }
+  .pvc-table,
+  .pvc-table tbody,
+  .pvc-table tr,
+  .pvc-table td {
+    display: block;
+    width: 100%;
+  }
+  .pvc-table tbody tr {
+    border-bottom: 2px solid var(--pvc-seam);
+    padding: 0.55rem 0.75rem;
+  }
+  .pvc-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .pvc-table tbody td {
+    border: 0;
+    border-bottom: 1px solid var(--pvc-seam-soft);
+    padding: 0.34rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem;
+    text-align: right;
+  }
+  .pvc-table tbody td:last-child {
+    border-bottom: 0;
+  }
+  .pvc-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--pvc-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .pvc-table tbody td[colspan] {
+    display: block;
+    text-align: left;
+  }
+  .pvc-table tbody td[colspan]::before {
+    content: none;
+  }
+  .pvc-table tbody td.cell-stack {
+    display: block;
+    text-align: left;
+  }
+  .pvc-table tbody td.cell-stack::before {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  .no-print,
+  .pvc-nav-shell,
+  .pvc-foot {
+    display: none !important;
+  }
+  .pvc-pouch,
+  .diag-stage {
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #999 !important;
+  }
+  .cut-ch {
+    box-shadow: none !important;
+    transform: none !important;
+    background: #eee !important;
+    color: #111 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
